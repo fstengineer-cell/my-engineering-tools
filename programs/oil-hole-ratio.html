@@ -29,7 +29,7 @@
             margin: 0;
             padding: 15px;
             font-weight: 300;
-            overflow-x: hidden; 
+            overflow-x: hidden;
         }
 
         .container {
@@ -74,13 +74,8 @@
             transition: all 0.2s ease;
         }
 
-        .reset-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .reset-btn:active {
-            transform: translateY(-50%) scale(0.95);
-        }
+        .reset-btn:hover { background: rgba(255, 255, 255, 0.3); }
+        .reset-btn:active { transform: translateY(-50%) scale(0.95); }
 
         .content { padding: 15px; display: flex; flex-direction: column; gap: 15px; }
 
@@ -91,7 +86,7 @@
             border: 1px dashed #cbd5e1;
             border-radius: 12px;
             position: relative;
-            overflow: hidden; 
+            overflow: hidden;
             display: flex;
             justify-content: center;
         }
@@ -100,10 +95,10 @@
             position: absolute;
             top: 0;
             left: 50%;
-            width: 700px; 
-            height: 400px; 
+            width: 700px;
+            height: 400px;
             transform-origin: top center;
-            margin-left: -350px; 
+            margin-left: -350px;
             transition: transform 0.2s ease-out;
         }
 
@@ -122,7 +117,7 @@
             flex-direction: column;
             align-items: center;
             z-index: 20;
-            background: rgba(255, 255, 255, 0); 
+            background: rgba(255, 255, 255, 0);
             padding: 6px;
             border-radius: 10px;
             transform-origin: center center;
@@ -148,9 +143,9 @@
             padding: 2px 6px;
             border-radius: 4px;
             white-space: nowrap;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1); 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
         }
-        
+
         .tag-in { color: #1e40af; border: 1px solid #1e40af; background: #fff; }
         .tag-out { color: #be185d; border: 1px solid #be185d; background: #fff; }
 
@@ -162,9 +157,9 @@
             text-align: center;
             border-radius: 8px;
             outline: none;
-            background-color: #e2e8f0; 
+            background-color: #e2e8f0;
             color: #64748b;
-            border: 2px solid transparent; 
+            border: 2px solid transparent;
             transition: all 0.3s ease;
         }
 
@@ -175,11 +170,7 @@
             box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
         }
 
-        /* --- Stale state: shown when an input changed but not all 3 are filled,
-             so the result box below is no longer trustworthy --- */
-        .floating-input.is-stale-trigger {
-            border-color: #f59e0b;
-        }
+        .floating-input.is-stale-trigger { border-color: #f59e0b; }
 
         .mini-guide {
             font-size: 0.75rem; color: #d97706; margin-top: 4px; cursor: pointer;
@@ -199,9 +190,7 @@
             transition: opacity 0.2s ease;
         }
 
-        .result-section.is-stale {
-            opacity: 0.4;
-        }
+        .result-section.is-stale { opacity: 0.4; }
 
         .stale-banner {
             display: none;
@@ -226,8 +215,8 @@
             gap: 20px; font-size: 1.5rem; font-weight: 400; color: #334155;
         }
 
-        .comp-val { 
-            background: #fff; padding: 8px 15px; border-radius: 10px; 
+        .comp-val {
+            background: #fff; padding: 8px 15px; border-radius: 10px;
             border: 1px solid #e2e8f0; min-width: 100px; font-weight: 600;
         }
 
@@ -248,7 +237,7 @@
         <div id="diagramContainer" class="diagram-container">
             <div id="drawingWrapper" class="drawing-wrapper">
                 <img src="../images/oilholeratio.svg" alt="Tool Diagram" class="bg-image" onerror="this.src='https://placehold.co/700x400?text=Oil+Hole+Diagram'">
-                
+
                 <div id="pos-output-dia" class="floating-group">
                     <div class="input-label-tag tag-out">Output Ø</div>
                     <input type="number" id="outputDia" class="floating-input" placeholder="0.0" step="0.1" inputmode="decimal">
@@ -268,6 +257,9 @@
                 <div id="pos-input-dia" class="floating-group">
                     <div class="input-label-tag tag-in">Input Ø</div>
                     <input type="number" id="inputDia" class="floating-input" placeholder="0.0" step="0.1" inputmode="decimal">
+                    <div id="minInGuide" class="mini-guide" onclick="useMinInputDia()">
+                        อย่างน้อย: Ø <span id="minInputDiaVal">-</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -279,9 +271,9 @@
                     <div style="font-size:0.8rem; color:#be185d; margin-bottom:4px; font-weight:600;">พื้นที่รูระบายรวม (Output)</div>
                     <div id="dispOutput" class="comp-val">0.00</div>
                 </div>
-                
+
                 <div id="operator" style="color: #94a3b8; font-size: 2.5rem;">&le;</div>
-                
+
                 <div>
                     <div style="font-size:0.8rem; color:#1e40af; margin-bottom:4px; font-weight:600;">พื้นที่รูเข้า (Input)</div>
                     <div id="dispInput" class="comp-val">0.00</div>
@@ -298,7 +290,7 @@
     const drawingWrapper = document.getElementById('drawingWrapper');
     const diagramContainer = document.getElementById('diagramContainer');
 
-    // Standard drill sizes array as requested
+    // Standard drill sizes
     const STANDARD_DIAS = [0.8, 1.0, 1.2, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.5, 3.0];
 
     function updateLayout() {
@@ -315,7 +307,6 @@
         updateLayout();
         window.addEventListener('resize', updateLayout);
 
-        // Setup Inputs
         const inputs = document.querySelectorAll('.floating-input');
         inputs.forEach(input => {
             input.addEventListener('input', function() {
@@ -323,6 +314,14 @@
                 calculate();
             });
         });
+    }
+
+    // คืนค่าขนาดมาตรฐาน "เล็กที่สุดที่ไม่น้อยกว่า" value (ถ้าไม่มีคืน null)
+    function getStandardAtLeast(value) {
+        for (let i = 0; i < STANDARD_DIAS.length; i++) {
+            if (STANDARD_DIAS[i] >= value - 1e-9) return STANDARD_DIAS[i];
+        }
+        return null;
     }
 
     function calculate() {
@@ -336,32 +335,35 @@
 
         const pi = Math.PI;
 
+        const isValidInput = !isNaN(inputDia) && inputDia > 0;
+        const isValidOutputDia = !isNaN(outputDia) && outputDia > 0;
+        const isValidOutputCount = !isNaN(outputCount) && outputCount > 0;
+
         // -------------------------------------------------------------
-        // 1. Suggest Max Hole Count (Needs Input Dia & Output Dia)
+        // 1. แนะนำจำนวนรูสูงสุด (ต้องมี Input Dia และ Output Dia)
         // -------------------------------------------------------------
         const holeGuideBox = document.getElementById('maxHoleGuide');
         const maxHoleVal = document.getElementById('maxHoleVal');
-        
-        if (!isNaN(inputDia) && inputDia > 0 && !isNaN(outputDia) && outputDia > 0) {
-            let maxHoles = Math.floor(Math.pow(inputDia, 2) / Math.pow(outputDia, 2));
+
+        if (isValidInput && isValidOutputDia) {
+            const maxHoles = Math.floor(Math.pow(inputDia, 2) / Math.pow(outputDia, 2));
             maxHoleVal.innerText = maxHoles;
-            holeGuideBox.style.display = 'block'; 
+            holeGuideBox.style.display = 'block';
         } else {
             holeGuideBox.style.display = 'none';
         }
 
         // -------------------------------------------------------------
-        // 2. Suggest Max Output Dia (Needs Input Dia & Output Count)
+        // 2. แนะนำขนาดรู Output สูงสุด (ต้องมี Input Dia และ Output Count)
         // -------------------------------------------------------------
         const diaGuideBox = document.getElementById('maxDiaGuide');
         const suggestedDiaVal = document.getElementById('suggestedDiaVal');
 
-        if (!isNaN(inputDia) && inputDia > 0 && !isNaN(outputCount) && outputCount > 0) {
+        if (isValidInput && isValidOutputCount) {
             // สูตร: OutputDia <= InputDia / sqrt(OutputCount)
-            let theoreticalMaxDia = inputDia / Math.sqrt(outputCount);
+            const theoreticalMaxDia = inputDia / Math.sqrt(outputCount);
             let suggestedDia = 0;
 
-            // วนหาขนาดมาตรฐานที่ใหญ่ที่สุด ที่ไม่เกินค่า Theoretical Max
             for (let i = STANDARD_DIAS.length - 1; i >= 0; i--) {
                 if (STANDARD_DIAS[i] <= theoreticalMaxDia) {
                     suggestedDia = STANDARD_DIAS[i];
@@ -373,31 +375,50 @@
                 suggestedDiaVal.innerText = suggestedDia.toFixed(1);
                 diaGuideBox.style.display = 'block';
             } else {
-                diaGuideBox.style.display = 'none'; // กรณีที่เล็กกว่า 0.8 
+                diaGuideBox.style.display = 'none';
             }
         } else {
             diaGuideBox.style.display = 'none';
         }
 
         // -------------------------------------------------------------
-        // 3. Final Evaluation Area (Needs all 3 inputs to evaluate)
-        //    ถ้ายังกรอกไม่ครบ 3 ช่อง -> เคลียร์ผลลัพธ์เก่าทิ้งทันที
-        //    และแสดง badge "ค่าเก่า/รอข้อมูล" เพื่อไม่ให้สับสนว่าเป็นค่าใหม่
+        // 3. แนะนำขนาดรู Input ขั้นต่ำ (ต้องมี Output Dia และ Output Count)
+        //    สูตร: InputDia >= OutputDia * sqrt(OutputCount)
+        //    ปัดขึ้นไปยังขนาดมาตรฐานที่ใกล้ที่สุดที่ไม่น้อยกว่าค่าที่คำนวณได้
+        // -------------------------------------------------------------
+        const minInGuide = document.getElementById('minInGuide');
+        const minInputDiaVal = document.getElementById('minInputDiaVal');
+
+        if (isValidOutputDia && isValidOutputCount) {
+            const theoreticalMinIn = outputDia * Math.sqrt(outputCount);
+            const standardMinIn = getStandardAtLeast(theoreticalMinIn);
+
+            if (standardMinIn !== null) {
+                minInputDiaVal.innerText = standardMinIn.toFixed(1);
+            } else {
+                // กรณีเกินขนาดมาตรฐานที่มีในตาราง ให้แสดงค่าคำนวณดิบ
+                minInputDiaVal.innerText = theoreticalMinIn.toFixed(2);
+            }
+            minInGuide.dataset.value = standardMinIn !== null
+                ? standardMinIn.toFixed(1)
+                : theoreticalMinIn.toFixed(2);
+            minInGuide.style.display = 'block';
+        } else {
+            minInGuide.style.display = 'none';
+        }
+
+        // -------------------------------------------------------------
+        // 4. ผลลัพธ์สุดท้าย (ต้องกรอกครบ 3 ช่อง)
+        //    ถ้ายังกรอกไม่ครบ -> เคลียร์ผลลัพธ์เก่าและแสดง badge
         // -------------------------------------------------------------
         const resultSection = document.getElementById('resultSection');
         const staleBanner = document.getElementById('staleBanner');
 
-        const hasAnyValue = (!isNaN(inputDia) && inputDia > 0) ||
-                             (!isNaN(outputDia) && outputDia > 0) ||
-                             (!isNaN(outputCount) && outputCount > 0);
+        const hasAnyValue = isValidInput || isValidOutputDia || isValidOutputCount;
 
-        if (isNaN(inputDia) || inputDia <= 0 ||
-            isNaN(outputDia) || outputDia <= 0 ||
-            isNaN(outputCount) || outputCount <= 0) {
-
+        if (!isValidInput || !isValidOutputDia || !isValidOutputCount) {
             resetDisplay();
 
-            // ถ้ามีการกรอกบางช่องแล้ว (แต่ยังไม่ครบ) ให้ mark ว่าผลลัพธ์ยังไม่สมบูรณ์
             if (hasAnyValue) {
                 resultSection.classList.add('is-stale');
                 staleBanner.classList.add('show');
@@ -406,14 +427,12 @@
                 staleBanner.classList.remove('show');
             }
 
-            // Show only Input Area if Input Dia is provided
-            if (!isNaN(inputDia) && inputDia > 0) {
-                 document.getElementById('dispInput').innerText = (pi * Math.pow((inputDia / 2), 2)).toFixed(2);
+            if (isValidInput) {
+                document.getElementById('dispInput').innerText = (pi * Math.pow((inputDia / 2), 2)).toFixed(2);
             }
             return;
         }
 
-        // ข้อมูลครบทั้ง 3 ช่อง -> คำนวณค่าใหม่ และล้าง stale state
         resultSection.classList.remove('is-stale');
         staleBanner.classList.remove('show');
 
@@ -427,10 +446,10 @@
         const st = document.getElementById('statusTextBottom');
 
         if (areaInput >= areaTotalOutput) {
-            op.innerHTML = "&ge;"; op.style.color = "#16a34a"; 
+            op.innerHTML = "&ge;"; op.style.color = "#16a34a";
             st.innerText = "สถานะ : OK"; st.style.color = "#16a34a";
         } else {
-            op.innerHTML = "&lt;"; op.style.color = "#dc2626"; 
+            op.innerHTML = "&lt;"; op.style.color = "#dc2626";
             st.innerText = "สถานะ : NG"; st.style.color = "#dc2626";
         }
     }
@@ -438,7 +457,7 @@
     function useMaxHoles() {
         const input = document.getElementById('outputCount');
         const val = document.getElementById('maxHoleVal').innerText;
-        if(val > 0) {
+        if (val > 0) {
             input.value = val;
             input.classList.add('has-value');
             calculate();
@@ -448,7 +467,18 @@
     function useSuggestedDia() {
         const input = document.getElementById('outputDia');
         const val = document.getElementById('suggestedDiaVal').innerText;
-        if(val !== "-") {
+        if (val !== "-") {
+            input.value = val;
+            input.classList.add('has-value');
+            calculate();
+        }
+    }
+
+    // ใส่ค่าแนะนำขนาดรู Input ขั้นต่ำลงในช่อง
+    function useMinInputDia() {
+        const input = document.getElementById('inputDia');
+        const val = document.getElementById('minInGuide').dataset.value;
+        if (val) {
             input.value = val;
             input.classList.add('has-value');
             calculate();
@@ -463,7 +493,7 @@
         document.getElementById('statusTextBottom').style.color = "#94a3b8";
     }
 
-    // ล้างค่าทั้งหมด: input ทุกช่อง, guide ที่แนะนำ, ผลลัพธ์ และ stale state
+    // ล้างค่าทั้งหมด
     function resetAll() {
         const inputs = document.querySelectorAll('.floating-input');
         inputs.forEach(input => {
@@ -473,6 +503,7 @@
 
         document.getElementById('maxHoleGuide').style.display = 'none';
         document.getElementById('maxDiaGuide').style.display = 'none';
+        document.getElementById('minInGuide').style.display = 'none';
         document.getElementById('dispInput').innerText = '0.00';
 
         document.getElementById('resultSection').classList.remove('is-stale');
